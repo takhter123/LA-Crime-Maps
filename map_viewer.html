@@ -67,18 +67,7 @@ iframe {
 
     try {
 
-        let apiKey = sessionStorage.getItem("cartoKey");
-
-        if (!apiKey) {
-            apiKey = prompt("Enter your CARTO Basemaps API key:");
-        }
-
-        if (!apiKey || !apiKey.trim()) {
-            throw new Error("A CARTO API key is required.");
-        }
-
-        apiKey = apiKey.trim();
-        sessionStorage.setItem("cartoKey", apiKey);
+       const apiKey = "cb1_5oyk_1_72298f831aedc2b7e397d11b";
 
         let html;
 
