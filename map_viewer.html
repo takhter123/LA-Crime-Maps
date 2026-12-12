@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LA Crime Maps – Interactive viewer</title>
+<style>html,body{margin:0;height:100%;font:16px system-ui,sans-serif;color:#20252d}body{display:flex;flex-direction:column}header{padding:10px 16px;background:#fafafa;border-bottom:1px solid #ddd;display:flex;gap:16px;flex-wrap:wrap;align-items:center}header a{color:#174e85}#status{padding:16px}iframe{border:0;flex:1;width:100%;min-height:0}iframe[hidden]{display:none}</style></head>
+<body><header><strong id="title">Los Angeles crime map</strong><a href="index.html">All maps</a><a href="map_viewer.html?year=2023">2023</a><a href="map_viewer.html?year=all">2020–2023</a></header><div id="status" role="status" aria-live="polite">Loading map…</div><iframe id="map" title="Interactive Los Angeles crime map" hidden></iframe>
+<script>
+(async function(){
+const status=document.getElementById('status'), frame=document.getElementById('map');
+const all=new URLSearchParams(location.search).get('year')!=='2023';
+document.getElementById('title').textContent='Los Angeles crime map · '+(all?'2020–2023':'2023');
+function loadScript(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error('Could not load ZIP reader'));document.head.appendChild(s);});}
+try{
+let html;
+if(all){
+status.textContent='Downloading the full map archive. This map contains nearly 100,000 markers and may be slow to open.';
+const response=await fetch('crime_map_2020_2023.zip');if(!response.ok)throw new Error('Archive download failed: '+response.status);
+const archive=await response.arrayBuffer();
+await loadScript('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js');
+status.textContent='Extracting the interactive map…';
+const zip=await JSZip.loadAsync(archive);
+const entry=zip.file('crime_map.html');if(!entry)throw new Error('Map HTML missing from archive');
+html=await entry.async('string');
+}else{
+const response=await fetch('crime_map_2023.html');if(!response.ok)throw new Error('Map download failed: '+response.status);
+html=await response.text();
+}
+const old='https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+if(!html.includes(old)&&!html.includes('https://tile.openstreetmap.org/{z}/{x}/{y}.png'))throw new Error('Unexpected map background configuration');
+html=html.replaceAll(old,'https://tile.openstreetmap.org/{z}/{x}/{y}.png');
+html=html.replaceAll('"maxNativeZoom": 20','"maxNativeZoom": 19');
+html=html.replace(/\s*"subdomains": "abcd",/g,'');
+html=html.replace(/"attribution": "[^\n]*CARTO[^\n]*",/g, '"attribution": "&copy; <a href=\'https://www.openstreetmap.org/copyright\'>OpenStreetMap</a> contributors",');
+status.textContent='Rendering map and interactive markers…';
+const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+frame.addEventListener('load',()=>{status.hidden=true;},{once:true});
+frame.hidden=false;frame.src=url;
+window.addEventListener('pagehide',()=>URL.revokeObjectURL(url),{once:true});
+}catch(e){status.textContent='Unable to load map: '+e.message+'. Try refreshing or opening the 2023 map.';}
+})();
+</script></body></html>
