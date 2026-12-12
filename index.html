@@ -1,33 +1,151 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>LA Crime Maps</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LA Crime Maps | Academic Research</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            color: #243247;
+        }
+
+        header {
+            background: #97151b;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            border-bottom: 5px solid #d5a332;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .button {
+            display: inline-block;
+            background: #97151b;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .button:hover {
+            background: #701015;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #555;
+        }
+    </style>
 </head>
+
 <body>
-  <h1>LA Crime Maps</h1>
 
-  <p>This website contains interactive crime maps for Los Angeles.</p>
+<header>
+    <h1>Los Angeles Interactive Crime Maps</h1>
+    <p>Urban Crime Forecasting and Spatial Analysis</p>
+    <p>IEEE ETIC 2026 | Los Angeles, USA</p>
+</header>
 
-  <h2>Available Maps</h2>
+<main>
 
-  <ul>
-    <li>
-      <a href="crime_map_2023.html">
-        View LA Crime Incident Map, 2023
-      </a>
-    </li>
+    <h2>About Our Research</h2>
 
-    <li>
-      <a href="crime_map_2020_2023.zip">
-        Download General LA Crime Pattern Map, 2020–2023
-      </a>
-    </li>
-  </ul>
+    <p>
+        This website presents interactive visualizations
+        of reported crime patterns in Los Angeles using
+        publicly available LAPD crime data from 2020 to 2023.
+    </p>
 
-  <p>
-    <strong>Note:</strong> The 2020–2023 map is provided as a ZIP file because
-    the original HTML file is too large for direct GitHub upload.
-  </p>
+    <div class="card">
+        <h2>1. General Crime Pattern Map (2020–2023)</h2>
+
+        <p>
+            Explore geographical crime distributions,
+            crime categories and interactive marker clusters
+            across the four-year study period.
+        </p>
+
+        <a class="button"
+           href="map_viewer.html?year=all"
+           target="_blank"
+           rel="noopener">
+            Open Interactive Map (2020–2023)
+        </a>
+    </div>
+
+    <div class="card">
+        <h2>2. Crime Incident Map (2023)</h2>
+
+        <p>
+            Explore reported crime locations by crime type
+            and time of day, using interactive filters
+            and individual crime markers.
+        </p>
+
+        <a class="button"
+           href="map_viewer.html?year=2023"
+           target="_blank"
+           rel="noopener">
+            Open Interactive Map (2023)
+        </a>
+    </div>
+
+    <div class="card">
+        <h2>Research Publication</h2>
+
+        <p>
+            <strong>
+                Univariate Temporal Forecasting with
+                Post-Hoc Spatial Description of Urban Crime
+            </strong>
+        </p>
+
+        <p>
+            H. Anbu, J. S. Baluja, L. Ferdouse,
+            and T. Akhter
+        </p>
+
+        <p>
+            Wilfrid Laurier University and Yorkville University
+        </p>
+
+        <p>
+            IEEE Engineering, Technology & Innovation
+            Conference (ETIC 2026),
+            December 11–12, Los Angeles, California, USA.
+        </p>
+
+        <p>
+            Presented by Dr. Tahmina Akhter
+        </p>
+    </div>
+
+</main>
+
+<footer>
+    Academic Research and Educational Visualization<br>
+    Data Source: Los Angeles Open Data Portal
+</footer>
+
 </body>
 </html>
